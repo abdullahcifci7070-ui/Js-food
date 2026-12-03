@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#10141d">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<link rel="manifest" href="./manifest.webmanifest">
+<link rel="icon" href="./icon.svg" type="image/svg+xml">
+<title>JS FOOD — Personal Journal</title>
+<style>
+:root{color-scheme:dark;--bg:#0d1118;--panel:#171e29;--panel2:#202a38;--line:#2b3748;--text:#f4f7fc;--muted:#9ba9bc;--blue:#b7d0ff;--blue2:#83aaf0;--green:#a8e3c2;--red:#ffb7bd;--shadow:0 18px 48px #0005}
+*{box-sizing:border-box}body{margin:0;min-height:100vh;background:radial-gradient(ellipse at 85% -10%,#263b5b 0,transparent 42%),var(--bg);color:var(--text);font:15px/1.45 Inter,system-ui,-apple-system,Segoe UI,sans-serif}
+button,input,textarea,select{font:inherit}button{cursor:pointer}button:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
+.app{max-width:780px;margin:auto;padding:env(safe-area-inset-top) 17px calc(34px + env(safe-area-inset-bottom))}
+header{display:flex;justify-content:space-between;align-items:center;padding:23px 2px 18px}.brand{display:flex;align-items:center;gap:12px}.logo{width:46px;height:46px;border-radius:16px;background:linear-gradient(145deg,#d9e7ff,#7ea6ed);color:#101827;display:grid;place-items:center;font-weight:950;letter-spacing:-2px;box-shadow:0 8px 25px #729be844}h1{font-size:23px;letter-spacing:-1px;margin:0;font-weight:900}.eyebrow{font-size:10px;letter-spacing:1.8px;color:var(--muted);font-weight:800}
+.iconbtn{width:40px;height:40px;border-radius:13px;background:var(--panel2);border:1px solid var(--line);color:var(--text);font-size:19px}
+.date-line{display:flex;justify-content:space-between;align-items:end;gap:12px;margin:13px 0 16px}.date-line h2{font-size:26px;letter-spacing:-.8px;margin:2px 0 0}.date-line input{max-width:158px}
+input,textarea,select{width:100%;border:1px solid var(--line);background:#101620;color:var(--text);border-radius:12px;padding:12px 13px}textarea{min-height:84px;resize:vertical}label{display:block;color:var(--muted);font-size:12px;font-weight:700;margin:13px 0 6px}
+.stats{display:grid;grid-template-columns:1fr 1fr;gap:11px}.stat{padding:15px;border-radius:19px;background:#171e29;border:1px solid var(--line)}.stat-top{display:flex;justify-content:space-between;color:var(--muted);font-size:12px}.stat strong{font-size:29px;letter-spacing:-1px;display:block;margin-top:7px}.stat small{color:var(--muted)}
+nav{display:grid;grid-template-columns:repeat(3,1fr);gap:7px;margin:19px 0 11px;padding:5px;background:#151b25;border:1px solid var(--line);border-radius:16px}nav button{background:transparent;border:0;color:var(--muted);padding:10px;border-radius:11px;font-weight:750}nav button.active{background:#2b3a51;color:#e0ebff}
+.panel{background:linear-gradient(160deg,#1b2432,#151b25);border:1px solid var(--line);border-radius:22px;padding:18px;margin:13px 0;box-shadow:var(--shadow)}.section-head{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:14px}.section-head h3{margin:0;font-size:17px}.hint{font-size:12px;color:var(--muted)}
+button.primary{background:var(--blue);color:#101827;border:0;border-radius:13px;padding:12px 16px;font-weight:850}button.soft{background:var(--panel2);color:var(--text);border:1px solid var(--line);border-radius:12px;padding:10px 13px;font-weight:700}.meal-list{display:grid;gap:10px}.meal{display:flex;align-items:center;gap:12px;padding:11px;background:#111720;border:1px solid #293546;border-radius:16px;min-width:0}.thumb{width:58px;height:58px;flex:none;border-radius:13px;object-fit:cover;background:#283344;display:grid;place-items:center;color:#c5d5ef;font-size:21px;overflow:hidden}.thumb img{width:100%;height:100%;object-fit:cover}.meal-main{min-width:0;flex:1}.meal-main strong{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:14px}.meal-main p{margin:3px 0 0;color:var(--muted);font-size:12px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.meal-actions{display:flex;gap:3px}.meal-actions button{border:0;background:transparent;color:var(--muted);padding:7px;font-size:16px}.empty{padding:24px 10px;text-align:center;color:var(--muted);font-size:13px}.empty b{display:block;color:var(--text);font-size:14px;margin-bottom:4px}
+.water-row{display:flex;align-items:center;gap:10px}.water-count{flex:1}.water-count strong{font-size:25px}.water-track{height:7px;background:#2a3444;border-radius:99px;margin-top:9px;overflow:hidden}.water-fill{height:100%;background:linear-gradient(90deg,#7ea9f1,#b7d0ff);width:0%;border-radius:99px;transition:width .2s}
+.page.hidden{display:none!important}.subnav{display:flex;gap:8px;margin-bottom:12px}.subnav input{min-width:0}.notice{font-size:12px;color:var(--muted);line-height:1.55}.settings-row{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:13px 0;border-top:1px solid var(--line)}.settings-row:first-of-type{border-top:0}.danger{background:#43282e!important;color:#ffd9dd!important;border:1px solid #75434b!important}
+footer{text-align:center;color:#738095;font-size:11px;padding:18px 0 4px}.modal{position:fixed;inset:0;background:#05070bcc;display:none;align-items:end;justify-content:center;padding:12px;z-index:5}.modal.open{display:flex}.modal-box{width:min(100%,620px);max-height:92vh;overflow:auto;background:#171e29;border:1px solid var(--line);border-radius:24px;padding:20px;box-shadow:var(--shadow)}.modal-head{display:flex;justify-content:space-between;align-items:center}.modal-head h3{margin:0}.actions{display:flex;gap:8px;margin-top:16px}.actions>*{flex:1}
+#toast{position:fixed;left:50%;bottom:calc(22px + env(safe-area-inset-bottom));transform:translateX(-50%);background:#e5edfc;color:#111827;border-radius:99px;padding:11px 17px;font-weight:800;font-size:13px;box-shadow:var(--shadow);display:none;z-index:10;white-space:nowrap}
+@media(min-width:650px){.app{padding-left:26px;padding-right:26px}.modal{align-items:center}.panel{padding:21px}}
+</style>
+</head>
+<body>
+<div class="app">
+<header><div class="brand"><div class="logo">JS</div><div><h1>JS FOOD.</h1><div class="eyebrow">YOUR PRIVATE FOOD JOURNAL</div></div></div><button id="backupTop" class="iconbtn" aria-label="Export backup" title="Export backup">↥</button></header>
+<div class="date-line"><div><div class="eyebrow">YOUR DAY</div><h2 id="prettyDate">Today</h2></div><input id="dayPicker" type="date" aria-label="Choose day"></div>
+<section class="stats">
+<div class="stat"><div class="stat-top"><span>Meals logged</span><span>✦</span></div><strong id="mealTotal">0</strong><small>for this day</small></div>
+<div class="stat"><div class="stat-top"><span>Water</span><span>◉</span></div><strong id="waterTotal">0</strong><small>glasses today</small></div>
+</section>
+<nav><button class="active" data-page="diary">Diary</button><button data-page="history">History</button><button data-page="settings">Settings</button></nav>
+<section id="diary" class="page">
+<div class="panel"><div class="section-head"><div><h3>Meals</h3><div class="hint">A simple record of what you eat</div></div><button class="primary" id="openAdd">＋ Add meal</button></div><div id="mealList" class="meal-list"></div></div>
+<div class="panel"><div class="section-head"><div><h3>Water tracker</h3><div class="hint">Keep hydrated throughout the day</div></div><span class="hint">💧</span></div><div class="water-row"><div class="water-count"><strong id="waterLabel">0 glasses</strong><div class="water-track"><div class="water-fill" id="waterFill"></div></div></div><button class="soft" id="waterMinus">−</button><button class="primary" id="waterPlus">＋ Add</button></div></div>
+<div class="notice">No calorie targets or weight goals — just a private, balanced food journal.</div>
+</section>
+<section id="history" class="page hidden"><div class="panel"><div class="section-head"><div><h3>Food history</h3><div class="hint">Find meals from previous days</div></div></div><div class="subnav"><input id="searchMeals" placeholder="Search meals…" aria-label="Search meals"><input id="historyDate" type="date" aria-label="Filter by date"></div><div id="historyList" class="meal-list"></div></div></section>
+<section id="settings" class="page hidden">
+<div class="panel"><h3 style="margin:0 0 8px">Your data</h3><p class="notice">Your diary is saved only in this browser on this device. Nothing is sent to an account or server.</p>
+<div class="settings-row"><div><b>Export a backup</b><div class="hint">Save your meals and notes as a file</div></div><button class="soft" id="exportBtn">Export</button></div>
+<div class="settings-row"><div><b>Restore a backup</b><div class="hint">Import a previous JS FOOD backup</div></div><button class="soft" id="importBtn">Import</button></div><input type="file" id="importFile" accept="application/json" hidden>
+<div class="settings-row"><div><b>Delete all data</b><div class="hint">Permanently clear this browser's diary</div></div><button class="soft danger" id="deleteAll">Delete</button></div></div>
+<div class="panel"><h3 style="margin:0 0 8px">Privacy</h3><p class="notice">JS FOOD has no login, analytics, ads or subscription. Anyone with access to your unlocked phone and this browser profile may be able to open your diary. Keep exported backups somewhere private.</p></div>
+<div class="panel"><h3 style="margin:0 0 8px">About</h3><p class="notice">JS FOOD. · Personal edition<br>Version 1.1</p></div>
+</section>
+<footer>MADE FOR ONE · JS FOOD.</footer>
+</div>
+<div class="modal" id="mealModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle"><div class="modal-box">
+<div class="modal-head"><h3 id="modalTitle">Add a meal</h3><button class="iconbtn" id="closeModal" aria-label="Close">×</button></div>
+<label for="mealType">Meal type</label><select id="mealType"><option>Breakfast</option><option>Lunch</option><option>Dinner</option><option>Snack</option></select>
+<label for="mealName">What did you eat?</label><input id="mealName" maxlength="100" placeholder="e.g. chicken wrap">
+<label for="mealNotes">Notes (optional)</label><textarea id="mealNotes" maxlength="500" placeholder="Ingredients, where you ate, or anything to remember…"></textarea>
+<label for="mealImage">Photo (optional)</label><input id="mealImage" type="file" accept="image/*">
+<div class="actions"><button class="soft" id="cancelMeal">Cancel</button><button class="primary" id="saveMeal">Save meal</button></div>
+</div></div><div id="toast" role="status"></div>
+<script>
+const $=id=>document.getElementById(id);
+const dateKey=()=>{const d=new Date();return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`};
+let state;try{state=JSON.parse(localStorage.getItem('jsfood_pro')||'{"meals":[],"water":{}}')}catch{state={meals:[],water:{}}}
+if(!Array.isArray(state.meals)||!state.water||typeof state.water!=='object')state={meals:[],water:{}};
+let selectedDate=dateKey(),editingId=null;
+const persist=()=>{try{localStorage.setItem('jsfood_pro',JSON.stringify(state));render()}catch{toast('Storage is full. Export a backup or remove a large photo.')}};
+const escapeHTML=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+function pretty(d){return new Date(d+'T12:00:00').toLocaleDateString(undefined,{weekday:'long',month:'long',day:'numeric'})}
+function toast(s){const t=$('toast');t.textContent=s;t.style.display='block';clearTimeout(toast.timer);toast.timer=setTimeout(()=>t.style.display='none',2200)}
+function itemHTML(m){return `<article class="meal"><div class="thumb">${m.photo?`<img src="${m.photo}" alt="">`:'✦'}</div><div class="meal-main"><strong>${escapeHTML(m.name)}</strong><p>${escapeHTML(m.type)}${m.note?' · '+escapeHTML(m.note):''}</p></div><div class="meal-actions"><button data-edit="${escapeHTML(m.id)}" aria-label="Edit meal" title="Edit">✎</button><button data-remove="${escapeHTML(m.id)}" aria-label="Delete meal" title="Delete">×</button></div></article>`}
+function render(){
+const meals=state.meals.filter(m=>m.date===selectedDate);
+$('prettyDate').textContent=selectedDate===dateKey()?'Today':pretty(selectedDate);$('dayPicker').value=selectedDate;$('mealTotal').textContent=meals.length;
+const w=Number(state.water[selectedDate]||0);$('waterTotal').textContent=w;$('waterLabel').textContent=`${w} ${w===1?'glass':'glasses'}`;$('waterFill').style.width=Math.min(w/8*100,100)+'%';
+$('mealList').innerHTML=meals.length?meals.map(itemHTML).join(''):'<div class="empty"><b>No meals yet</b>Add a meal to start your diary for this day.</div>';
+const q=$('searchMeals').value.toLowerCase(),d=$('historyDate').value;
+const hs=state.meals.filter(m=>(!d||m.date===d)&&(!q||(m.name+' '+m.type+' '+m.note).toLowerCase().includes(q))).sort((a,b)=>b.date.localeCompare(a.date));
+$('historyList').innerHTML=hs.length?hs.map(itemHTML).join(''):'<div class="empty"><b>No matching meals</b>Try another date or search.</div>';
+}
+function openModal(id=null){editingId=id;const m=state.meals.find(x=>x.id===id);$('modalTitle').textContent=m?'Edit meal':'Add a meal';$('mealType').value=m?.type||'Breakfast';$('mealName').value=m?.name||'';$('mealNotes').value=m?.note||'';$('mealImage').value='';$('mealModal').classList.add('open');$('mealName').focus()}
+function closeModal(){$('mealModal').classList.remove('open');editingId=null}
+$('openAdd').onclick=()=>openModal();$('closeModal').onclick=closeModal;$('cancelMeal').onclick=closeModal;
+$('saveMeal').onclick=async()=>{const name=$('mealName').value.trim();if(!name){toast('Enter a meal name');return}
+let photo=state.meals.find(m=>m.id===editingId)?.photo||'';const f=$('mealImage').files[0];
+if(f){if(f.size>2*1024*1024){toast('Choose a photo under 2 MB');return}if(!f.type.startsWith('image/')){toast('Choose an image file');return}photo=await new Promise((resolve,reject)=>{const r=new FileReader();r.onload=()=>resolve(r.result);r.onerror=reject;r.readAsDataURL(f)})}
+const old=state.meals.find(m=>m.id===editingId);const obj={id:editingId||`${Date.now()}-${Math.random().toString(36).slice(2,7)}`,date:old?.date||selectedDate,type:$('mealType').value,name,note:$('mealNotes').value.trim(),photo};
+if(old)state.meals=state.meals.map(m=>m.id===editingId?obj:m);else state.meals.unshift(obj);persist();closeModal();toast(old?'Meal updated':'Meal saved')};
+document.addEventListener('click',e=>{const edit=e.target.closest('[data-edit]')?.dataset.edit,remove=e.target.closest('[data-remove]')?.dataset.remove;if(edit)openModal(edit);if(remove&&confirm('Delete this meal?')){state.meals=state.meals.filter(m=>m.id!==remove);persist();toast('Meal deleted')}});
+$('dayPicker').onchange=e=>{selectedDate=e.target.value||dateKey();render()};
+$('waterPlus').onclick=()=>{state.water[selectedDate]=(Number(state.water[selectedDate])||0)+1;persist()};
+$('waterMinus').onclick=()=>{state.water[selectedDate]=Math.max(0,(Number(state.water[selectedDate])||0)-1);persist()};
+$('historyDate').onchange=render;$('searchMeals').oninput=render;
+document.querySelectorAll('[data-page]').forEach(b=>b.onclick=()=>{document.querySelectorAll('.page').forEach(p=>p.classList.add('hidden'));$(b.dataset.page).classList.remove('hidden');document.querySelectorAll('[data-page]').forEach(x=>x.classList.toggle('active',x===b));render()});
+function exportBackup(){const blob=new Blob([JSON.stringify({app:'JS FOOD',version:1,...state},null,2)],{type:'application/json'}),url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download='js-food-backup.json';a.click();setTimeout(()=>URL.revokeObjectURL(url),1200);toast('Backup exported')}
+$('exportBtn').onclick=exportBackup;$('backupTop').onclick=exportBackup;$('importBtn').onclick=()=>$('importFile').click();
+$('importFile').onchange=async e=>{try{const file=e.target.files[0];if(!file)return;const v=JSON.parse(await file.text());if(!Array.isArray(v.meals)||!v.water||typeof v.water!=='object')throw Error();if(!confirm('Replace the current diary with this backup?'))return;state={meals:v.meals,water:v.water};persist();toast('Backup restored')}catch{toast('Could not read that backup')}e.target.value=''};
+$('deleteAll').onclick=()=>{if(confirm('Permanently delete all JS FOOD data in this browser?')){state={meals:[],water:{}};persist();toast('All diary data deleted')}};
+$('mealModal').addEventListener('click',e=>{if(e.target===$('mealModal'))closeModal()});
+document.addEventListener('keydown',e=>{if(e.key==='Escape')closeModal()});
+render();
+</script>
+</body></html>
